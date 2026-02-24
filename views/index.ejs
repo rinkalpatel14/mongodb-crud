@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mongo Db</title>
+    <!-- font awesome link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        /* Body Gradient */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container */
+        .container {
+            width: 600px;
+            background: #f4f4f4;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        /* Heading */
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        /* Inputs */
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        /* Button */
+        button {
+            width: 95%;
+            padding: 10px;
+            background: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: #fff;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        /* Table Header */
+        table thead {
+            background: #007bff;
+            color: white;
+        }
+
+        table th {
+            padding: 10px;
+            font-size: 15px;
+            background-color: #084280;
+            color: white;
+        }
+
+        /* Table Body */
+        table td {
+            padding: 2px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* Zebra Effect */
+        table tbody tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* Hover Effect */
+        table tbody tr:hover {
+            background: #e9f3ff;
+        }
+
+        /* Action button (Delete) */
+        .delete-btn {
+            padding: 6px 0px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            padding: 6px 0px;
+            background: #e09720;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+
+        .edit-btn:hover {
+            background: #dc8a05;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>MongoDb CRUD</h1>
+
+        <!-- form -->
+        <form action="/createData">
+            <input type="hidden" name="id" value="<%= editData ? editData._id :"" %>">
+            <input type="text" name="username" placeholder="Username" value="<%= editData ? editData.username:"" %>">
+            <input type="text" name="password" placeholder="Password" value="<%= editData ? editData.password:"" %>">
+            <button type="submit"><%= editData ? "Update User" : "Add User"%></button>
+        </form>
+
+        <!-- table -->
+        <table>
+            <tr>
+                <th>Username</th>
+                <th>Password</th>
+                <th colspan="2">Action</th>
+            </tr>
+            <% data.map((i,index)=>{
+                %>
+                <tr>
+                    <td>
+                        <%= i.username%>
+                    </td>
+                    <td>
+                        <%= i.password%>
+                    </td>
+                     <td>
+                        <a href="/editData/<%= i._id%>">
+                            <button class="edit-btn"><i class="fa-solid fa-pen-to-square"></i> Update</button>
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/deleteData/<%= i._id%>">
+                            <button class="delete-btn"> <i class="fa-solid fa-trash"></i> Delete</button>
+                        </a>
+                    </td>
+                </tr>
+                <% })%>
+        </table>
+    </div>
+</body>
+
+</html>
